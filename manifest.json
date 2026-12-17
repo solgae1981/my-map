@@ -1,0 +1,10 @@
+{
+  "name": "난 여기 있고 넌 거기 있지",
+  "short_name": "난여기넌거기",
+  "description": "간편하게 네이버 지도 길찾기를 검색하고 경로 링크를 만들어 주는 웹앱",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#036938",
+  "lang": "ko"
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#036938">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="난여기넌거기">
+  <title>난 여기 있고 넌 거기 있지</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <h1 class="app-title">난 여기 있고 넌 거기 있지</h1>
+    <p class="app-intro">간편하게 네이버 지도 길찾기를 검색하고 경로 링크를 만들어 드립니다.</p>
+
+    <div class="field">
+      <label class="field-label" for="start-input">출발지</label>
+      <input
+        id="start-input"
+        class="text-input"
+        type="text"
+        inputmode="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        placeholder="예: 강남역 2번 출구"
+      >
+      <p id="start-selected" class="selected-place" hidden></p>
+      <div id="start-candidates" class="candidate-box" hidden></div>
+    </div>
+
+    <div class="action-row">
+      <button id="current-location-btn" class="secondary-btn" type="button">현재위치체크</button>
+    </div>
+
+    <div id="current-location-result" class="location-result" hidden></div>
+
+    <div class="field">
+      <label class="field-label" for="end-input">도착지</label>
+      <input
+        id="end-input"
+        class="text-input"
+        type="text"
+        inputmode="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        placeholder="예: 서울시청"
+      >
+      <p id="end-selected" class="selected-place" hidden></p>
+      <div id="end-candidates" class="candidate-box" hidden></div>
+    </div>
+
+    <div class="radio-row">
+      <div class="radio-option">
+        <input id="mode-transit" type="radio" name="transport-mode" value="transit" checked>
+        <label for="mode-transit">대중교통</label>
+      </div>
+      <div class="radio-option">
+        <input id="mode-walk" type="radio" name="transport-mode" value="walk">
+        <label for="mode-walk">도보</label>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button id="search-route-btn" class="primary-btn" type="button">경로검색</button>
+    </div>
+
+    <div id="route-result" class="result-box" hidden>
+      <p id="route-summary" class="result-summary" tabindex="-1"></p>
+      <div class="result-actions">
+        <a id="naver-map-link" class="result-link" href="#" target="_blank" rel="noopener noreferrer">네이버 지도에서 열기</a>
+        <button id="copy-link-btn" class="secondary-btn" type="button">링크 복사</button>
+        <button id="share-link-btn" class="secondary-btn" type="button" hidden>공유하기</button>
+      </div>
+    </div>
+
+    <p id="status-message" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="providers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
